@@ -1,6 +1,10 @@
 # Social Media Content Analyzer
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://social-media-sentiment-analyzer-2awrjigjk5ksot5ktrmu8u.streamlit.app/)
+
 A Streamlit application that extracts text from draft documents (PDFs, images) and provides AI-powered social media engagement analysis and optimization recommendations.
+
+🚀 **Live Demo**: [social-media-sentiment-analyzer-2awrjigjk5ksot5ktrmu8u.streamlit.app](https://social-media-sentiment-analyzer-2awrjigjk5ksot5ktrmu8u.streamlit.app/)
 
 ## Features
 - **File Upload**: Supports drag-and-drop or file selection for PDF and images (`.png`, `.jpg`, `.jpeg`).

@@ -20,14 +20,34 @@ receive an engagement analysis, and get optimization suggestions powered by AI.
 
 # Sidebar for configuration
 st.sidebar.header("Configuration")
-api_key_input = st.sidebar.text_input(
-    "Enter your Gemini API Key",
-    type="password",
-    help="Get a free key from Google AI Studio. If set in environment variables (GEMINI_API_KEY), you can leave this blank."
-)
 
-# Resolve API Key
-gemini_key = api_key_input or os.environ.get("GEMINI_API_KEY")
+# Resolve default API Key from environment or Streamlit secrets
+default_key = None
+try:
+    if "GEMINI_API_KEY" in st.secrets:
+        default_key = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
+
+if not default_key:
+    default_key = os.environ.get("GEMINI_API_KEY")
+
+if default_key:
+    st.sidebar.success("🔑 API Key configured via system settings.")
+    api_key_input = st.sidebar.text_input(
+        "Override Gemini API Key (Optional)",
+        type="password",
+        help="Leave blank to use the pre-configured key, or enter a new one to override it."
+    )
+else:
+    api_key_input = st.sidebar.text_input(
+        "Enter your Gemini API Key",
+        type="password",
+        help="Get a free key from Google AI Studio. You can also configure this as an environment variable or secret (GEMINI_API_KEY)."
+    )
+
+# Resolve final API Key
+gemini_key = api_key_input or default_key
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("""
